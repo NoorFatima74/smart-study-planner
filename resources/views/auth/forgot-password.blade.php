@@ -1,6 +1,8 @@
 @extends('layouts.auth')
 
 @section('title', 'Forgot Password')
+@section('description', 'Reset your NomaEd password')
+@section('robots', 'noindex,nofollow')
 
 @section('content')
     <h2 style="text-align:center;">Reset your password</h2>

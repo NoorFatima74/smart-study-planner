@@ -14,8 +14,21 @@ use App\Http\Controllers\AnalyticsController;
 use App\Http\Controllers\QuizController;
 
 Route::get('/', function () {
-    return auth()->check() ? redirect()->route('dashboard') : redirect()->route('login');
+    return auth()->check() ? redirect()->route('dashboard') : view('landing');
 })->name('home');
+
+Route::get('/sitemap.xml', function () {
+    $urls = [route('home'), route('login'), route('register')];
+
+    $xml = '<?xml version="1.0" encoding="UTF-8"?>'
+         . '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">';
+    foreach ($urls as $u) {
+        $xml .= '<url><loc>' . e($u) . '</loc></url>';
+    }
+    $xml .= '</urlset>';
+
+    return response($xml, 200)->header('Content-Type', 'application/xml');
+});
 
 Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
@@ -42,19 +55,13 @@ Route::middleware('auth')->group(function () {
     Route::get('/quiz/{quiz}/result', [QuizController::class, 'result'])->name('quiz.result');
 
     Route::prefix('study-sessions')->name('study-sessions.')->group(function () {
-    Route::get('/', [StudySessionController::class, 'index'])->name('index');
-    Route::post('/start', [StudySessionController::class, 'start'])->name('start');
-    Route::post('/{session}/pause', [StudySessionController::class, 'pause'])->name('pause');
-    Route::post('/{session}/resume', [StudySessionController::class, 'resume'])->name('resume');
-    Route::post('/{session}/complete', [StudySessionController::class, 'complete'])->name('complete');
-    Route::post('/{session}/interrupt', [StudySessionController::class, 'interrupt'])->name('interrupt');
-    
+        Route::get('/', [StudySessionController::class, 'index'])->name('index');
+        Route::post('/start', [StudySessionController::class, 'start'])->name('start');
+        Route::post('/{session}/pause', [StudySessionController::class, 'pause'])->name('pause');
+        Route::post('/{session}/resume', [StudySessionController::class, 'resume'])->name('resume');
+        Route::post('/{session}/complete', [StudySessionController::class, 'complete'])->name('complete');
+        Route::post('/{session}/interrupt', [StudySessionController::class, 'interrupt'])->name('interrupt');
+    });
 });
 
-});
-
-Route::get('/test-ai', function (\App\Services\AiService $ai) {
-    $result = $ai->generate('Reply with JSON: {"status": "ok", "message": "Gemini is connected"}');
-    return $result;
-});
 require __DIR__.'/auth.php';

@@ -4,5 +4,5 @@
     <a href="{{ url('/recommendation') }}" class="{{ request()->is('recommendation*') ? 'ptab-active' : '' }}">Recommendation</a>
     <a href="{{ route('quiz.create') }}" class="{{ request()->routeIs('quiz.*') ? 'active' : '' }}">
     <span class="dot"></span>AI Quiz
-</a>
+</a> 
 </div>
