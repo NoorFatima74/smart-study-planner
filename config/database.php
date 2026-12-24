@@ -60,9 +60,11 @@ return [
     'strict' => true,
     'engine' => null,
 
-   'options' => extension_loaded('pdo_mysql') ? array_filter([
-    PDO::MYSQL_ATTR_SSL_CA => env('DB_SSL_CA','certs/isrgrootx1.pem'),
-]) : [],
+  'options' => extension_loaded('pdo_mysql') ? [
+    PDO::MYSQL_ATTR_SSL_CA => base_path(
+        env('DB_SSL_CA', 'certs/isrgrootx1.pem')
+    ),
+] : [],
 ],
 
         'mariadb' => [
@@ -80,10 +82,9 @@ return [
             'prefix_indexes' => true,
             'strict' => true,
             'engine' => null,
+         
            'options' => extension_loaded('pdo_mysql') ? array_filter([
-    PDO::MYSQL_ATTR_SSL_CA => base_path(
-        env('DB_SSL_CA', 'certs/isrgrootx1.pem')
-    ),
+    PDO::MYSQL_ATTR_SSL_CA => env('DB_SSL_CA'),
 ]) : [],
         ],
 
